@@ -1,0 +1,351 @@
+@import "tailwindcss";
+
+:root {
+  --bg-ice-top: #e8f3fc;
+  --bg-ice-mid: #f3f8fd;
+  --bg-ice-bottom: #e2effa;
+  --navy-deep: #0c2138;
+  --navy-mid: #163759;
+  --navy-muted: #46607a;
+  --pine-dark: #124a38;
+  --pine-mid: #1b654d;
+  --gold-accent: #b8862b;
+  --gold-light: #e5c478;
+  --gold-wash: #fbf5e7;
+  --frost-border: #cde0ef;
+  --surface-card: #ffffff;
+  --surface-subtle: #f5fafe;
+  --error-ink: #a61e22;
+  --error-bg: #fdf2f2;
+  --error-border: #f1c6c8;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: var(--navy-deep);
+    background-color: var(--bg-ice-mid);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(
+      180deg,
+      var(--bg-ice-top) 0%,
+      var(--bg-ice-mid) 45%,
+      var(--bg-ice-bottom) 100%
+    );
+    color: var(--navy-deep);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input:not([type='range']) {
+    transition-duration: 160ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold-accent);
+    outline-offset: 2px;
+  }
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* KaTeX flush-left clean display inside calculation cards */
+.katex-formula-wrap .katex-display {
+  margin: 0.15rem 0;
+  text-align: left;
+}
+
+.katex-formula-wrap .katex {
+  font-size: 1.06em;
+}
+
+/* Silky-smooth continuous range sliders for Days 10–11 */
+.smooth-range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 7px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    var(--slider-color, #0c2138) 0%,
+    var(--slider-color, #0c2138) var(--slider-pct, 50%),
+    #dbe9f6 var(--slider-pct, 50%),
+    #dbe9f6 100%
+  );
+  outline: none;
+  touch-action: none;
+}
+
+.smooth-range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--slider-color, #0c2138);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(12, 33, 56, 0.25);
+  cursor: grab;
+  transition: transform 90ms ease-out, box-shadow 90ms ease-out;
+}
+
+.smooth-range-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: 0 3px 9px rgba(12, 33, 56, 0.3);
+}
+
+.smooth-range-slider::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.16);
+}
+
+.smooth-range-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--slider-color, #0c2138);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(12, 33, 56, 0.25);
+  cursor: grab;
+  transition: transform 90ms ease-out, box-shadow 90ms ease-out;
+}
+
+.smooth-range-slider:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.smooth-range-slider:disabled::-webkit-slider-thumb,
+.smooth-range-slider:disabled::-moz-range-thumb {
+  cursor: default;
+  transform: none;
+}
+
+/* Mathematical summation typography */
+.math-expression {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  letter-spacing: 0.01em;
+}
+
+.sigma-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  vertical-align: middle;
+  margin-right: 0.45rem;
+}
+
+.sigma-upper,
+.sigma-lower {
+  font-family: var(--font-mono);
+  font-size: 0.68em;
+  line-height: 1.1;
+  font-weight: 500;
+}
+
+.sigma-symbol {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.75em;
+  line-height: 0.92;
+  font-weight: 400;
+}
+
+/* Subtle winter snowfall animation (compositor-only transform & opacity) */
+@keyframes snowfall-drift {
+  0% {
+    transform: translate3d(0, -8vh, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(24px, 108vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes snowfall-drift-reverse {
+  0% {
+    transform: translate3d(0, -8vh, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(-22px, 108vh, 0);
+    opacity: 0;
+  }
+}
+
+.snowflake-particle {
+  position: fixed;
+  top: 0;
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform, opacity;
+  animation-name: snowfall-drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.snowflake-particle--reverse {
+  animation-name: snowfall-drift-reverse;
+}
+
+/* Festive fairy lights gentle shimmer */
+@keyframes lantern-glow {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.festive-light-bulb {
+  animation: lantern-glow 3.6s ease-in-out infinite;
+}
+
+/* Advent door hover lift */
+.advent-door {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.advent-door:hover {
+  transform: translateY(-2px);
+}
+
+/* Drag handle prevents accidental page scroll while dragging on touch screens */
+.drag-grip-touch {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Santa Claus & Reindeer flight transition */
+@keyframes santa-sky-flight {
+  0% {
+    transform: translate3d(-115%, 42px, 0) rotate(-3deg);
+    opacity: 0.2;
+  }
+  12% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate3d(28%, -18px, 0) rotate(-1.5deg);
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(175%, -52px, 0) rotate(-4deg);
+    opacity: 0.2;
+  }
+}
+
+@keyframes reindeer-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.santa-flight-track {
+  will-change: transform, opacity;
+  animation: santa-sky-flight 2.1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.reindeer-gallop {
+  animation: reindeer-bob 0.45s ease-in-out infinite;
+}
+
+.santa-star-twinkle {
+  animation: star-twinkle 1.6s ease-in-out infinite;
+}
+
+/* Frozen ice door surface for Days 10-24 */
+.frozen-door {
+  background: linear-gradient(
+    145deg,
+    rgba(225, 241, 253, 0.94) 0%,
+    rgba(202, 227, 247, 0.88) 52%,
+    rgba(232, 245, 255, 0.95) 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -10px 22px rgba(133, 179, 218, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake-particle,
+  .festive-light-bulb,
+  .santa-flight-track,
+  .reindeer-gallop,
+  .santa-star-twinkle {
+    animation: none !important;
+  }
+
+  .snowflake-particle {
+    display: none;
+  }
+
+  .advent-door:hover {
+    transform: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

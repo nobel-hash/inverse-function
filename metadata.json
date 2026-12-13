@@ -1,0 +1,6 @@
+{
+  "name": "Mathe-Adventskalender – Reihen",
+  "description": "Interaktive SCORM-1.2-Übungsplattform für Mathematikstudierende zu geometrischen Reihen sowie Konvergenz- und Divergenzkriterien.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
