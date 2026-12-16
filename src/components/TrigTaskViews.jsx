@@ -415,7 +415,7 @@ export function TrigBuilderView({ task, submission, lang, onSubmitTask }) {
 
   return (
     <div className="space-y-6">
-      <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-6">
+      <form onSubmit={handleSubmit} noValidate className="p-6 sm:p-8 space-y-6">
         {/* Live Equation Readout + Optional sin(x) Comparison for Day 11 */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl bg-[#f5fafe] border border-[#dceaf5] px-4 py-3.5">
           <div className="space-y-0.5 overflow-x-auto">
@@ -507,7 +507,7 @@ export function TrigBuilderView({ task, submission, lang, onSubmitTask }) {
                   type="range"
                   min={-3}
                   max={3}
-                  step={0.02}
+                  step="any"
                   disabled={showResultView}
                   value={params.a}
                   onChange={(e) => slideParam('a', parseFloat(e.target.value), -3, 3)}
@@ -583,7 +583,7 @@ export function TrigBuilderView({ task, submission, lang, onSubmitTask }) {
                   type="range"
                   min={0.5}
                   max={3}
-                  step={0.02}
+                  step="any"
                   disabled={showResultView}
                   value={params.b}
                   onChange={(e) => slideParam('b', parseFloat(e.target.value), 0.5, 3)}
@@ -659,7 +659,7 @@ export function TrigBuilderView({ task, submission, lang, onSubmitTask }) {
                   type="range"
                   min={-PI}
                   max={PI}
-                  step={0.01}
+                  step="any"
                   disabled={showResultView}
                   value={params.c}
                   onChange={(e) => slideParam('c', parseFloat(e.target.value), -PI, PI)}
@@ -741,7 +741,7 @@ export function TrigBuilderView({ task, submission, lang, onSubmitTask }) {
                   type="range"
                   min={-3}
                   max={3}
-                  step={0.02}
+                  step="any"
                   disabled={showResultView}
                   value={params.d}
                   onChange={(e) => slideParam('d', parseFloat(e.target.value), -3, 3)}
